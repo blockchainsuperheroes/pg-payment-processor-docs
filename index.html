@@ -1311,28 +1311,33 @@ await writeContract({
     <!-- REFERRAL -->
     <h2 id="referral">9. Referral &amp; Revenue</h2>
 
-    <h3>VIP Referral Integration</h3>
+    <h3>Referral Bonus Points</h3>
     <p>
-        When a payment is confirmed, the payment processor notifies the VIP referral system.
-        If the buyer was referred by a VIP member, a commission is calculated based on the
-        referrer's tier.
+        When someone who joined through a member's <strong>private invite link</strong> tops up Points
+        with external money, the member receives Referral Bonus Points: a share of that top-up, paid as
+        Points to the member's account. Username links record who invited whom but pay nothing.
+        Top-ups under 200 Points pay nothing, and each member has a monthly limit.
+        Rules: <code>ONE-REFERRAL-SYSTEM.md</code> (policy owner: Payments).
     </p>
     <table>
-        <tr><th>VIP Tier</th><th>Commission Rate</th></tr>
-        <tr><td>VIP1</td><td>0% (view only)</td></tr>
-        <tr><td>VIP2</td><td>5%</td></tr>
-        <tr><td>VIP3</td><td>15%</td></tr>
-        <tr><td>Partner</td><td>20% (custom)</td></tr>
+        <tr><th>Rank</th><th>Share</th><th>Monthly limit</th></tr>
+        <tr><td>Regular account</td><td>0% (no private link)</td><td>&ndash;</td></tr>
+        <tr><td>Bronze Key</td><td>2%</td><td>1,000 Points</td></tr>
+        <tr><td>Silver Shield</td><td>5%</td><td>2,000 Points</td></tr>
+        <tr><td>Gold Crown</td><td>15%</td><td>5,000 Points</td></tr>
+        <tr><td>Platinum / partner</td><td>20%</td><td>5,000 Points</td></tr>
     </table>
 
-    <h3>Commissionable Events</h3>
+    <h3>What counts (external money only, 4 Dec 2026)</h3>
+    <p>The same rule decides referral shares, spend ranks and the revenue figures.</p>
     <table>
-        <tr><th>Event</th><th>Commissionable</th></tr>
-        <tr><td>ETH chain NFT purchases</td><td>✅ Yes</td></tr>
-        <tr><td>Stripe/PayPal payments</td><td>✅ Yes</td></tr>
-        <tr><td>ETH → PC Bridge deposits</td><td>✅ Yes</td></tr>
-        <tr><td>Cross-chain purchases (USDC)</td><td>✅ Yes</td></tr>
-        <tr><td>PC-on-PC purchases</td><td>❌ No (internal)</td></tr>
+        <tr><th>Payment</th><th>Counts</th></tr>
+        <tr><td>Points top-up by card (Stripe)</td><td>✅ Yes</td></tr>
+        <tr><td>Points top-up by Telegram Stars</td><td>✅ Yes</td></tr>
+        <tr><td>Points top-up with USDC or PC on Ethereum (Ethereum processor)</td><td>✅ Yes</td></tr>
+        <tr><td>PC bridged in from Ethereum</td><td>❌ No (it becomes PC on Pentagon Chain)</td></tr>
+        <tr><td>PC sent to a Points wallet on Pentagon Chain</td><td>❌ No</td></tr>
+        <tr><td>Anything paid with Points or with PC on Pentagon Chain</td><td>❌ No (already counted when it came in)</td></tr>
     </table>
 
     <h3>Revenue Reporting</h3>
